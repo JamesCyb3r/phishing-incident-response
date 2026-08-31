@@ -58,6 +58,35 @@ Investigated a simulated phishing attempt against a financial services business,
   evict them — investigations need to look for *all* footholds, not stop 
   at the first one found.
 
+## Screenshots
+
+### The Attack Vector — Phishing Email
+Spoofed domain, urgency-based social engineering, and a malicious link 
+disguised as a mandatory employee survey.
+
+![Phishing email showing spoofed domain and social engineering tactics](Screenshots/01-phishing-email.png)
+
+### Investigation — Attacker Account Creation
+Windows Event Viewer, filtered by Security Event ID 4720, revealing an 
+unauthorized account created using the compromised employee's credentials 
+just minutes after the phishing email was received.
+
+![Event ID 4720 showing creation of the svc_backup account](Screenshots/03-event-4720-svcbackup.png)
+
+### Root Cause — Registry-Based Persistence
+A malicious Registry Run key disguised as a legitimate Windows Update 
+process, configured to execute a file from the user's Downloads folder 
+at every system startup — a classic persistence technique.
+
+![Malicious registry key disguised as Windows Update](Screenshots/05-registry-key.png)
+
+### Validation — Remediation Confirmed
+After correcting an initial firewall rule misconfiguration, a ping test 
+to the attacker's IP address confirms the block is fully effective.
+
+![Ping test showing request timed out, confirming firewall block](Screenshots/07-ping-confirmation.png)
+
+
   ## Screenshots
 See `/screenshots` for evidence captured throughout the investigation, 
 including the phishing email, event log entries, firewall configuration, 
